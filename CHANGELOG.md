@@ -8,6 +8,10 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Added
+
+- Add regression coverage for project and tag durations in reports (#522)
+
 ## [3.0.2] - 2026-11-26
 
 ### Fixed

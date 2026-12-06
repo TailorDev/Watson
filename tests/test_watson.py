@@ -899,6 +899,27 @@ def test_report(watson):
         watson.report(arrow.now(), arrow.now(), tags=["A"], ignore_tags=["A"])
 
 
+def test_report_project_total_includes_all_frames(watson):
+    """Project time sums frames instead of selecting one tag's duration."""
+    watson.frames.add(
+        "test", 4000, 4349, tags=["tag0"], id="a" * 32, updated_at=4350
+    )
+    watson.frames.add(
+        "test", 5000, 5957, tags=["tag1"], id="b" * 32, updated_at=5958
+    )
+
+    report = watson.report(
+        arrow.get(3000), arrow.get(7000), current=False, projects=["test"]
+    )
+
+    assert report["time"] == pytest.approx(1306)
+    project = report["projects"][0]
+    assert project["time"] == pytest.approx(1306)
+    tag_times = {tag["name"]: tag["time"] for tag in project["tags"]}
+    assert tag_times["tag0"] == pytest.approx(349)
+    assert tag_times["tag1"] == pytest.approx(957)
+
+
 def test_report_current(mocker, config_dir):
     """Test report building with the current frame."""
     mocker.patch("arrow.utcnow", return_value=arrow.get(5000))
