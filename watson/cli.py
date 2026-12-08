@@ -127,6 +127,10 @@ class DateTimeParamType(click.ParamType):
                     date = arrow.get(value)
                 else:
                     date = arrow.get(value, fmt)
+                    # arrow ignores text before the time ("yesterday 10:15")
+                    if date.format(fmt) != value:
+                        date = None
+                        continue
                     date = arrow.now().replace(
                         hour=date.hour, minute=date.minute, second=date.second
                     )

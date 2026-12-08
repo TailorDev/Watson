@@ -60,6 +60,8 @@ INVALID_DATES_DATA = [
     ("140512.000"),
     ("140512"),
     ("14.05"),
+    ("yesterday 10:15"),  # no text before a time
+    ("yesterday 10:15:30"),
     ("2018-04-10T"),
     ("2018-04-10T12:30:43."),
 ]
